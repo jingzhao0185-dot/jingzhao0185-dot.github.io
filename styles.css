@@ -136,8 +136,8 @@ p, h1, h2, h3, figure { margin: 0; }
 .project-card[data-slot="1"] { --shift: var(--step); --lift: 4%; --scale: .765; --layer: 4; --visibility: .96; }
 .project-card[data-slot="-2"] { --shift: calc(var(--step) * -1.69); --lift: 5.4%; --scale: .635; --layer: 3; --visibility: .84; }
 .project-card[data-slot="2"] { --shift: calc(var(--step) * 1.69); --lift: 5.4%; --scale: .635; --layer: 3; --visibility: .84; }
-.project-card[data-slot="-3"], .project-card[data-slot="3"], .project-card[data-slot="4"] { --layer: 0; --scale: .52; --lift: 7%; --visibility: 0; pointer-events: none; }
-.project-card[data-slot="-3"] { --shift: calc(var(--step) * -2.25); }
+.project-card:is([data-slot="-4"],[data-slot="-3"],[data-slot="3"],[data-slot="4"]) { --layer: 0; --scale: .52; --lift: 7%; --visibility: 0; pointer-events: none; }
+.project-card[data-slot="-4"], .project-card[data-slot="-3"] { --shift: calc(var(--step) * -2.25); }
 .project-card[data-slot="3"], .project-card[data-slot="4"] { --shift: calc(var(--step) * 2.25); }
 .project-card .card-stroke { position: absolute; inset: 0; height: 100%; width: 100%; color: var(--card-accent); fill: none; pointer-events: none; }
 .card-rail { position: absolute; z-index: 2; top: 9%; bottom: 31%; left: 3.2%; width: 6.8%; border: 1px solid #fff8df; border-radius: 999px; background: linear-gradient(180deg,var(--card-accent),#fff6df00); }

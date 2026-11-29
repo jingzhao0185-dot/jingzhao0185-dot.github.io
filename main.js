@@ -403,13 +403,19 @@ function caseChart(chart) {
     </button>`;
 }
 
+function casePoints(items, className = "case-points") {
+  const points = items.map(([label, copy]) =>
+    "<div><dt>" + escapeHtml(label) + "</dt><dd>" + escapeHtml(copy) + "</dd></div>",
+  );
+  return '<dl class="' + className + '">' + points.join("") + "</dl>";
+}
+
 function casePanel(panel) {
-  const points = panel.items?.map(([label, copy]) => "<div><dt>" + escapeHtml(label) + "</dt><dd>" + escapeHtml(copy) + "</dd></div>");
   return `
     <section class="case-panel case-panel--${panel.style ?? "plain"}">
       <h2>${escapeHtml(panel.title)}</h2>
       ${panel.text ? "<p>" + escapeHtml(panel.text) + "</p>" : ""}
-      ${points ? '<dl class="case-points">' + points.join("") + "</dl>" : ""}
+      ${panel.items ? casePoints(panel.items) : ""}
       ${panel.chart ? caseChart(panel.chart) : ""}
       ${panel.tiles ? '<div class="case-tiles" data-count="' + panel.tiles.length + '">' + panel.tiles.map(tile => caseFigure(tile)).join("") + "</div>" : ""}
       ${panel.document ? '<a class="case-document" href="' + workAsset(panel.document[0]) + '" target="_blank" rel="noopener">' + escapeHtml(panel.document[1]) + icon("up-right") + "</a>" : ""}
@@ -422,6 +428,112 @@ function caseMetrics(metrics) {
     <section class="case-metrics" aria-label="${escapeHtml(metrics.label)}">
       <div><h2>${escapeHtml(metrics.label)}</h2><p>${escapeHtml(metrics.note)}</p></div>
       ${metrics.numbers.map(([value, unit]) => "<div><strong>" + escapeHtml(value) + "</strong><span>" + escapeHtml(unit) + "</span></div>").join("")}
+    </section>`;
+}
+
+function jiuxianHeading(title, text) {
+  return '<header class="jiuxian-heading"><h2>' + escapeHtml(title) + '</h2><p>' + escapeHtml(text) + '</p></header>';
+}
+
+function renderJiuxianqiao({ users, assessment, services, precedents, modules, scenes, prototypes, rollout }) {
+  return `
+    <section class="jiuxian-panel jiuxian-panel--lavender">
+      ${jiuxianHeading("用户洞察", users.text)}
+      <div class="jiuxian-grid">
+        <section class="jiuxian-inset">
+          <h3>典型用户与任务</h3>
+          ${casePoints(users.tasks, "jiuxian-facts")}
+          <p class="jiuxian-flow"><strong>通勤示意</strong> 轨道到站 → 步行接驳 → 园区办公</p>
+        </section>
+        <div class="jiuxian-inset jiuxian-user-art">
+          ${caseFigure(users.flow)}
+          <div>
+            ${caseFigure(users.sketch)}
+            <p>末端接驳不畅，步行联系不足。</p>
+          </div>
+        </div>
+      </div>
+      <dl class="jiuxian-stats" aria-label="地区人口估算">
+        ${users.population.map(([number, unit, label]) =>
+          '<div><dt>' + escapeHtml(label) + '</dt><dd>' + escapeHtml(number) + ' <small>' + escapeHtml(unit) + '</small></dd></div>',
+        ).join("")}
+      </dl>
+    </section>
+    <div class="jiuxian-grid">
+      <section class="jiuxian-panel jiuxian-panel--dark">
+        <h2>量化评估</h2>
+        <p>${escapeHtml(assessment.text)}</p>
+        <div class="jiuxian-assessment">
+          ${caseFigure(assessment.image)}
+          <ul>${assessment.layers.map(layer => "<li>" + escapeHtml(layer) + "</li>").join("")}</ul>
+        </div>
+      </section>
+      <section class="jiuxian-panel">
+        <h2>供需缺口与优先场景</h2>
+        <h3 class="jiuxian-map-title">三类设施的 15 分钟步行覆盖</h3>
+        <div class="jiuxian-maps">${services.maps.map(map => caseFigure(map)).join("")}</div>
+        ${casePoints(services.findings, "jiuxian-facts")}
+      </section>
+    </div>
+    <div class="jiuxian-grid">
+      <section class="jiuxian-panel jiuxian-panel--lime">
+        <h2>标杆拆解</h2>
+        <p>${escapeHtml(precedents.text)}</p>
+        ${caseFigure(precedents.image)}
+        ${casePoints(precedents.comparisons, "jiuxian-comparisons")}
+      </section>
+      <section class="jiuxian-panel">
+        <h2>七类功能模块</h2>
+        <p>${escapeHtml(modules.text)}</p>
+        ${caseFigure(modules.image)}
+        <ul class="jiuxian-pills">${modules.names.map(name => "<li>" + escapeHtml(name) + "</li>").join("")}</ul>
+      </section>
+    </div>
+    <section class="jiuxian-panel jiuxian-panel--lavender">
+      ${jiuxianHeading("需求、功能与场景", "将需求与可复用功能对应，再结合场地条件配成具体节点。以文化体验、创新协作与近邻生活展示三种组合。")}
+      <div class="jiuxian-scenes">
+        ${scenes.map(scene => `
+          <section class="jiuxian-scene">
+            ${caseFigure(scene.image)}
+            <div class="jiuxian-inset">
+              <span class="jiuxian-badge">${escapeHtml(scene.category)}</span>
+              <h3>${escapeHtml(scene.title)}</h3>
+              ${casePoints(scene.facts, "jiuxian-scene-facts")}
+            </div>
+          </section>
+        `).join("")}
+      </div>
+    </section>
+    <section class="jiuxian-panel jiuxian-panel--plum">
+      ${jiuxianHeading("线上服务原型", "将导览、记忆共创与设施反馈延伸到线上入口。")}
+      <div class="jiuxian-grid">
+        ${prototypes.map(prototype => `
+          <section class="jiuxian-inset jiuxian-prototype">
+            <div class="jiuxian-prototype-copy">
+              <h3>${escapeHtml(prototype.title)}</h3>
+              <span class="jiuxian-badge">${escapeHtml(prototype.category)}</span>
+              <p>${escapeHtml(prototype.text)}</p>
+            </div>
+            <div class="jiuxian-prototype-art">${prototype.images.map(art => caseFigure(art)).join("")}</div>
+          </section>
+        `).join("")}
+      </div>
+    </section>
+    <section class="jiuxian-panel jiuxian-panel--dark">
+      ${jiuxianHeading("渐进实施路径", "不同尺度的更新点逐步联成网络。")}
+      <div class="jiuxian-grid">
+        <div class="jiuxian-rollout-art">
+          ${caseFigure(rollout.plan)}
+          ${caseFigure(rollout.evaluation)}
+        </div>
+        <div class="jiuxian-rollout">
+          <h3 class="jiuxian-badge">方案推演</h3>
+          <ol>
+            ${rollout.steps.map(([label, copy]) => "<li><strong>" + escapeHtml(label) + "</strong><p>" + escapeHtml(copy) + "</p></li>").join("")}
+          </ol>
+          <p class="jiuxian-outcome"><strong>阶段成果</strong> ${escapeHtml(rollout.outcome)}</p>
+        </div>
+      </div>
     </section>`;
 }
 
@@ -441,17 +553,21 @@ function renderCase(project, index) {
       <article class="case-board">
         <div class="case-hero">
           <span class="case-rail" aria-hidden="true"></span>
-          <div>
+          <div class="case-hero-copy">
             <p class="case-organizer">${escapeHtml(project.org)}</p>
             <h1 class="case-title" id="case-title" tabindex="-1">${lines}</h1>
             <p class="case-subtitle">${escapeHtml(project.subtitle)}</p>
             <p class="case-intro">${escapeHtml(project.intro)}</p>
             ${project.roles ? '<ul class="case-roles">' + project.roles.map(role => "<li>" + escapeHtml(role) + "</li>").join("") + "</ul>" : ""}
           </div>
-          <div class="case-hero-art" style="--cover-position:${project.coverPosition}">${caseFigure(picture(project.cover, project.coverTitle), true)}</div>
+          <div class="case-hero-art" style="--cover-position:${project.coverPosition}">
+            ${caseFigure(picture(project.cover, project.coverTitle), true)}
+            ${project.heroNote ? '<p class="case-hero-note">' + escapeHtml(project.heroNote) + '</p>' : ""}
+          </div>
         </div>
         ${caseMetrics(project.metrics)}
-        ${project.rows.map(row => '<div class="case-row' + (row.length === 1 ? ' case-row--full' : '') + '">' + row.map(casePanel).join("") + "</div>").join("")}
+        ${project.id === "jiuxianqiao" ? renderJiuxianqiao(project.sections)
+          : project.rows.map(row => '<div class="case-row' + (row.length === 1 ? ' case-row--full' : '') + '">' + row.map(casePanel).join("") + "</div>").join("")}
       </article>
       <nav class="case-end" aria-label="继续浏览">
         ${back}

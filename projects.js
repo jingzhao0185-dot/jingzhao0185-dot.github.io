@@ -208,4 +208,111 @@ const projects = [
       ],
     ],
   },
+  {
+    id: "jiuxianqiao",
+    group: "research",
+    org: "北京朝阳 · 酒仙桥",
+    title: "酒仙桥百点计划",
+    lines: ["酒仙桥", "百点计划"],
+    subtitle: "多元用户需求洞察与场景创新设计",
+    coverSubtitle: "用户需求洞察与场景创新",
+    cover: "jiuxianqiao-hero",
+    coverTitle: "公共创新中心 · 方案鸟瞰",
+    coverPosition: "57% 49%",
+    tags: ["用户洞察", "量化评估", "场景设计"],
+    colors: ["#ebe1f3", "#cbbadb", "#dced94", "#2f223e", "#493759"],
+    intro: "从多元用户的日常活动出发，以可组合的更新节点串联园区、社区与公共空间。",
+    roles: ["核心成员"],
+    heroNote: "功能复合 · 空间连接 · 社群包容",
+    sections: {
+      users: {
+        text: "结合实地走访、用户访谈及人口、路网与 POI 等数据，梳理通勤、工作、观展和日常生活的行为路径及服务诉求。",
+        tasks: [
+          ["青年创客", "园区办公、研发协作与晚间文体活动"],
+          ["园区从业者", "通勤接驳、灵活办公与工作日配套"],
+          ["艺术创作者", "创作、展览和跨圈交流"],
+          ["游客", "观展游览、休憩消费与便捷出行"],
+          ["本地居民", "日常通行、就近服务与地方记忆"],
+        ],
+        flow: picture("jiuxianqiao-sankey", "活动需求与空间需求"),
+        sketch: picture("jiuxianqiao-sketch", "访谈认知地图", "round"),
+        population: [
+          ["6.37", "万", "地区常住人口估算"],
+          ["11.74", "万", "地区就业人口估算"],
+          ["21", "%", "常住人口中 65 岁以上占比"],
+        ],
+      },
+      assessment: {
+        text: "从时间、空间与社会三个维度建立评价，叠合七类图层，定位供给缺口与更新机会。",
+        image: picture("jiuxianqiao-layers", "七类评价图层"),
+        layers: ["历史文化价值", "道路网与连通点", "道路连通性", "日间人群热力", "用地混合度", "设施步行可达性", "兴趣点（POI）核密度"],
+      },
+      services: {
+        maps: [
+          picture("jiuxianqiao-elder", "社区养老"),
+          picture("jiuxianqiao-sport", "体育服务"),
+          picture("jiuxianqiao-culture", "文化服务"),
+        ],
+        findings: [
+          ["设施供给", "基于路网比较 5、10、15 分钟步行覆盖，识别养老、文化与体育服务的供给缺口。"],
+          ["使用需求", "青创人群常在园区、商业与绿地活动，并呈现夜间活动趋势。"],
+          ["优先场景", "共享既有场地补充文体服务，并在居住片区完善近邻养老配套。"],
+        ],
+      },
+      precedents: {
+        text: "比较创新街区如何连接场景、复用空间与共享服务。",
+        image: picture("jiuxianqiao-benchmark", "四个街区的功能布局与空间组织"),
+        comparisons: [
+          ["巴塞罗那 22@", "以步行串联不同功能。"],
+          ["纽约硅巷", "将孵化、共享办公与生活服务并置。"],
+          ["苏荷区", "用既有建筑承接艺术创作。"],
+          ["哈克庭院", "在社区尺度引入复合服务。"],
+        ],
+      },
+      modules: {
+        text: "从标杆提炼复合功能，再按各地块的存量条件组合。",
+        image: picture("jiuxianqiao-modules", "功能模块在片区中的布局"),
+        names: ["大型企业园区", "分散企业园区", "小微初创商务", "社区创新服务", "混合居住社区", "商服换乘枢纽", "文化共创商业"],
+      },
+      scenes: [
+        {
+          title: "798 与 751", category: "时间忆章",
+          image: picture("jiuxianqiao-time", "工业遗存活化方案", "soft"),
+          facts: [["需求", "观展、创作与工业记忆"], ["功能", "工业遗存活化与 AR 展示"], ["场景", "油罐艺术中心与火车头广场"]],
+        },
+        {
+          title: "恒通与电子城", category: "产业华章",
+          image: picture("jiuxianqiao-work", "园区创新协作方案", "arch"),
+          facts: [["需求", "研发、协作和非正式交流"], ["功能", "共享办公、会议与开放休憩"], ["场景", "公共创新中心与园区广场"]],
+        },
+        {
+          title: "酒仙桥十二街坊", category: "宜居乐章",
+          image: picture("jiuxianqiao-life", "十二街坊近邻生活方案", "bevel"),
+          facts: [["需求", "近邻服务、休闲与慢行连通"], ["功能", "滨水步道、文化与活动节点"], ["场景", "十二街坊庭院与滨水驳岸"]],
+        },
+      ],
+      prototypes: [
+        {
+          title: "酒仙桥的回响", category: "线上博物馆",
+          text: "地图定位文化点位，查看遗存故事，也可分享社区记忆。",
+          images: [picture("jiuxianqiao-museum-map", "文化点位导览"), picture("jiuxianqiao-museum-feed", "社区记忆分享")],
+        },
+        {
+          title: "青创设施服务", category: "需求反馈与推荐",
+          text: "问卷收集文体需求与设施满意度，构建设施推荐与建议反馈流程。",
+          images: [picture("jiuxianqiao-survey", "设施需求反馈与推荐界面")],
+        },
+      ],
+      rollout: {
+        plan: picture("jiuxianqiao-system", "片区方案总平面"),
+        evaluation: picture("jiuxianqiao-heatmap", "综合评价网格", "round"),
+        steps: [
+          ["筛选优先点", "综合供需缺口、可达性与可利用资源，确定优先更新点。"],
+          ["存量试点", "优先复用既有空间，以小尺度改造控制建设成本。"],
+          ["连点成网", "结合权属、资金及资源约束，协调园区、社区与管理方分步推进。"],
+        ],
+        outcome: "人群画像、供需评估、功能模块、节点设计与数字原型。",
+      },
+    },
+  },
 ];
