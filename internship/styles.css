@@ -39,6 +39,7 @@ img { display: block; width: 100%; }
 
 .hero { background: radial-gradient(ellipse at 79% 8%,#e8ebd5 0,transparent 62%), #f8f4e9; overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: 1fr .99fr; gap: 50px; min-height: 512px; align-items: center; padding: 28px 0 36px; }
+.hero-info { min-width: 0; container-type: inline-size; }
 .account { display: inline-flex; align-items: center; gap: 9px; padding: 3px 10px 3px 4px; border-radius: 40px; background: #f5ead1; color: #3e5140; font-weight: 650; font-size: 13px; }
 .account img { width: 30px; height: 30px; border-radius: 50%; }
 .account span { padding: 0 3px; color: #876f3b; }
@@ -176,7 +177,7 @@ img { display: block; width: 100%; }
 .signature { font-family:var(--song); font-weight:600; letter-spacing:.015em; }
 .hero { background:radial-gradient(ellipse at 82% 12%,#e7ead3 0,transparent 57%),#f6f1e6; }
 .hero-info h1 { color:#263420; line-height:1.04; }
-.hero-info h1 em { color:inherit; font:inherit; letter-spacing:inherit; font-style:normal; }
+.hero-info h1 em { color:inherit; font:inherit; font-size:min(1em,16.3cqi); letter-spacing:inherit; font-style:normal; }
 .stat strong { font-weight:700; letter-spacing:-.078em; }
 .stat strong span { font-weight:400; }
 .workflow { background:radial-gradient(ellipse at 6% 29%,#e7ebd8 0,transparent 37%),radial-gradient(ellipse at 92% 36%,#f1e6d2 0,transparent 41%),#f6f1e6; }

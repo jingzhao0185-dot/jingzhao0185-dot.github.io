@@ -32,10 +32,11 @@ const photoAsset = (id, tile = false) =>
 const projectLink = project => project.href ?? "#work/" + project.id;
 const wrap = (index, length) => ((index % length) + length) % length;
 const indexOfProject = id => projects.findIndex(project => project.id === id);
+const defaultProjectIndex = indexOfProject("planning-media");
 
 let activeView;
 let activeCase;
-let selected = 0;
+let selected = defaultProjectIndex;
 let carouselTimer;
 let deckPaused = false;
 let pointerOverDeck = false;
@@ -498,7 +499,7 @@ function renderRoute(focusHeading = false) {
   }
   if (view === "works") {
     renderDeck();
-    selectProject(index < 0 ? selected : index);
+    selectProject(index < 0 ? defaultProjectIndex : index);
   }
   if (view === "about") {
     renderPhotos();
